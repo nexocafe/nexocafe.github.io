@@ -158,6 +158,7 @@ button{font:inherit;cursor:pointer}
 .tile .tph{width:100%;height:84px;object-fit:cover;border-radius:10px}
 .tile .tnm{font-weight:600;font-size:14px;line-height:1.25}
 .tile .tds{color:var(--muted);font-size:12px;line-height:1.3}
+.tile .pin{font-family:var(--label);font-weight:600;color:var(--or);font-size:14px;white-space:nowrap}.tile .pin .was{font-size:12px;color:var(--muted)}
 .tile .tft{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px}
 .tile .tft .was{font-size:12px;color:var(--muted)}
 .tile .pr{font-family:var(--label);font-weight:600;color:var(--or);font-size:16px}
@@ -498,6 +499,7 @@ const MENU = [
 ];
 
 const $=s=>document.querySelector(s);
+const num=n=>(Math.round(n*100)/100).toLocaleString("es-MX",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const money=n=>"$"+(Math.round(n*100)/100).toLocaleString("es-MX",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const now=new Date();
 // Xalisco runs on UTC-7 all year
@@ -595,9 +597,9 @@ render=function(){
       return `<div class="tile${off?' off':''}" id="it-${ci}-${ii}" data-c="${ci}" data-i="${ii}">
         ${tag}
         ${it.im?`<img class="tph" src="${IMG[it.im]}" alt="" loading="lazy">`:`<div class="tic${ic.length>1?' multi':''}${ic.length>3?' m'+ic.length:''}">${ic.join("")}</div>`}
-        <div class="tnm">${it.n}</div>
-        ${it.d?`<div class="tds">${it.d}</div>`:''}
-        <div class="tft">${it.was?`<s class="was">${money(it.was)}</s>`:''}<span class="pr">${money(it.p)}</span><button class="btn-add" aria-label="Agregar ${it.n}" data-c="${ci}" data-i="${ii}" ${off?'disabled':''}>+</button></div>
+        <div class="tnm">${it.n}${it.d?'':` <span class="pin">${it.was?`<s class="was">${num(it.was)}</s> `:''}${num(it.p)}</span>`}</div>
+        ${it.d?`<div class="tds">${it.d} <span class="pin">${it.was?`<s class="was">${num(it.was)}</s> `:''}${num(it.p)}</span></div>`:''}
+        <div class="tft" style="justify-content:flex-end"><button class="btn-add" aria-label="Agregar ${it.n}" data-c="${ci}" data-i="${ii}" ${off?'disabled':''}>+</button></div>
       </div>`}).join("")}</div>
    </section>`).join("");
 };
