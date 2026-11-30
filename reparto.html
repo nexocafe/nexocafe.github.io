@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141110">
+<meta name="robots" content="noindex,nofollow">
+<title>Nexo · Repartidores</title>
+<style>
+:root{--bg:#141110;--card:#1E1916;--line:#3a312b;--fg:#F6EBDD;--fgm:#b9ab9a;--or:#F39A3D;--ok:#2e9e5b;--crit:#d9534f;--blue:#1a73e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px}
+.brand{font-weight:800;letter-spacing:.12em;font-size:20px}.brand i{font-style:normal;color:var(--or)}
+.brand small{display:block;font-size:11px;letter-spacing:.2em;color:var(--fgm);font-weight:600}
+.sp{flex:1}
+#act{font-size:12px;color:var(--fgm);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px;display:grid;gap:12px}
+.who{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.who button{padding:12px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--fg);font-weight:700;font-size:16px}
+.who button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#141110}
+h2{margin:8px 0 0;font-size:18px;text-transform:uppercase;letter-spacing:.06em;color:var(--or)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.card.mio{border-color:var(--or)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.top b{font-size:22px}
+.st{font-size:12px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.st.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dir{font-size:18px;font-weight:700}
+.ref,.note{color:var(--fgm);font-size:14px}
+ul{margin:0;padding-left:20px}
+.cob{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:8px}
+.cob b{font-size:28px;color:var(--or)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1;min-width:140px;padding:14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--fg);font-size:16px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+.btn.go{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.or{background:var(--or);border-color:var(--or);color:#141110}
+.btn:disabled{opacity:.5}
+.empty{border:2px dashed var(--line);border-radius:12px;padding:20px;text-align:center;color:var(--fgm)}
+.off{background:var(--crit);color:#fff;border-radius:10px;padding:8px 12px;font-size:14px}
+.msg{background:#2a221d;border-left:4px solid var(--or);border-radius:8px;padding:8px 12px;font-size:14px}
+a{color:var(--or)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">NE<i>X</i>O<small>REPARTIDORES</small></div>
+  <span class="sp"></span>
+  <div id="act">Cargando…</div>
+</header>
+<main id="app"><div class="empty">Cargando pedidos…</div></main>
+<script>
+// Página para repartidores: solo ve los pedidos a domicilio (dirección, productos, cobro). No muestra nada más de Nexo.
+const URL_API="https://script.google.com/macros/s/AKfycbw4RBHoOK8dk9J3e0cTY8fYXQ9Tc-IaegN-ZC3LdT35ZMbWLl-N_wjKKtNbmFQvKsHm1w/exec";
+const CLAVE="nxdf87289691568d11";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+(Math.round((Number(n)||0)*100)/100).toLocaleString("es-MX",{maximumFractionDigits:2});
+const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let yo=get("rp_yo",""), datos=get("rp_datos",{rep:["Eduardo","Andrés","Kevin"],pedidos:[],at:0}), cambios=get("rp_cambios",{}), cola=get("rp_cola",[]), msg="", ultimaOk=get("rp_ok",0);
+
+async function cargar(){
+  if(navigator.onLine===false){ pintar(); return }
+  try{
+    const r=await fetch(URL_API+"?reparto=1&clave="+CLAVE+"&t="+Date.now(),{cache:"no-store"});
+    const j=await r.json(); if(!j||!j.ok) throw new Error("respuesta");
+    datos=j; set("rp_datos",j); ultimaOk=Date.now(); set("rp_ok",ultimaOk);
+    // quita los cambios locales que la Caja ya confirmó (o que tienen más de 3 minutos)
+    for(const id of Object.keys(cambios)){ const p=(j.pedidos||[]).find(x=>x.id===id), c=cambios[id];
+      if(!p&&c.estado==="entregado"||p&&p.por===c.por&&p.estado===c.estado||Date.now()-c.at>180000) delete cambios[id] }
+    set("rp_cambios",cambios);
+  }catch(e){}
+  pintar();
+}
+async function enviar(){
+  if(navigator.onLine===false) return;
+  while(cola.length){ const x=cola[0];
+    try{ await fetch(URL_API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({clave:CLAVE,fuente:"reparto",remitente:x.por,texto:JSON.stringify(x)})}); }
+    catch(e){ break }
+    cola.shift(); set("rp_cola",cola);
+  }
+}
+function accion(id,acc){
+  const x={id,accion:acc,por:yo,at:Date.now()}; cola.push(x); set("rp_cola",cola);
+  cambios[id]={por:acc==="suelta"?"":yo,estado:acc==="toma"?"en_camino":acc==="entregado"?"entregado":"",at:Date.now()}; set("rp_cambios",cambios);
+  enviar().then(pintar); pintar();
+}
+function pedidos(){
+  return (datos.pedidos||[]).map(p=>cambios[p.id]?{...p,por:cambios[p.id].por,estado:cambios[p.id].estado}:p).filter(p=>p.estado!=="entregado");
+}
+function maps(lista){
+  const ps=lista.map(p=>p.geo||(p.dir+", Xalisco, Nayarit")).filter(Boolean); if(!ps.length) return "#";
+  const dest=ps[ps.length-1], way=ps.slice(0,-1).slice(0,8);
+  return "https://www.google.com/maps/dir/?api=1&travelmode=driving&dir_action=navigate&destination="+encodeURIComponent(dest)+(way.length?"&waypoints="+encodeURIComponent(way.join("|")):"");
+}
+function tarjeta(p,tipo){
+  const tel=p.tel?`<a href="tel:${esc(p.tel)}">${esc(String(p.tel).replace(/(\d{3})(\d{3})(\d{4})/,"$1 $2 $3"))}</a>`:"";
+  const pend=cola.some(x=>x.id===p.id);
+  return `<article class="card${tipo==="mio"?" mio":""}" data-id="${esc(p.id)}">
+    <div class="top"><b>${esc(p.folio?"#"+String(p.folio).replace(/^#/,""):"Pedido")}</b><span class="st${p.listo?" ok":""}">${p.listo?"Listo para llevar":"En cocina"}</span></div>
+    <div><b>${esc(p.cliente||"Cliente")}</b>${tel?" · "+tel:""}</div>
+    <div class="dir">📍 ${esc(p.dir||"Sin dirección")}</div>${p.ref?`<div class="ref">Referencia: ${esc(p.ref)}</div>`:""}
+    <ul>${(p.items||[]).map(i=>`<li>${i.q||1}× ${esc(i.n)}${i.d?` <span class="note">${esc(i.d)}</span>`:""}</li>`).join("")}</ul>
+    <div class="cob"><span>${esc(p.cobro||"")}</span><b>${p.monto?money(p.monto):"$0"}</b></div>
+    ${pend?`<div class="off">Guardado en tu celular. Se manda solo cuando haya señal.</div>`:""}
+    <div class="acts">${tipo==="libre"?(yo?`<button class="btn or" data-a="toma">🛵 Me lo llevo</button>`:`<span class="note">Elige tu nombre arriba para tomarlo.</span>`)
+      :tipo==="mio"?`<a class="btn go" href="${esc(maps([p]))}" target="_blank" rel="noopener">🧭 Iniciar ruta</a><button class="btn ok" data-a="entregado">✅ Entregado</button>${p.tel?`<a class="btn" href="https://wa.me/52${esc(p.tel)}" target="_blank" rel="noopener">💬 WhatsApp</a>`:""}<button class="btn" data-a="suelta">Soltar</button>`
+      :`<span class="note">Lo lleva ${esc(p.por)}</span>`}</div></article>`;
+}
+function pintar(){
+  const off=navigator.onLine===false, L=pedidos();
+  const mios=L.filter(p=>yo&&p.por===yo), libres=L.filter(p=>!p.por), otros=L.filter(p=>p.por&&p.por!==yo);
+  const hace=ultimaOk?Math.round((Date.now()-ultimaOk)/60000):null;
+  $("#act").textContent=off?"Sin internet":hace===null?"Cargando…":hace<1?"Actualizado":"Hace "+hace+" min";
+  $("#app").innerHTML=`<div class="who"><span class="note">¿Quién eres?</span>${(datos.rep&&datos.rep.length?datos.rep:["Eduardo","Andrés","Kevin"]).map(n=>`<button data-yo="${esc(n)}" aria-pressed="${yo===n}">${esc(n)}</button>`).join("")}</div>
+  ${off?`<div class="off">Sin internet: ves los pedidos que ya tomaste. Lo que marques se guarda y se manda solo cuando vuelva la señal.</div>`:""}
+  ${msg?`<div class="msg">${esc(msg)}</div>`:""}
+  ${yo?`<h2>Mis entregas (${mios.length})</h2>${mios.length>1?`<a class="btn go" href="${esc(maps(mios))}" target="_blank" rel="noopener">🧭 Ruta con todas (${mios.length} paradas)</a>`:""}${mios.map(p=>tarjeta(p,"mio")).join("")||`<div class="empty">No llevas pedidos. Toma uno abajo con “Me lo llevo”.</div>`}`:`<div class="empty">Toca tu nombre arriba.</div>`}
+  <h2>Por llevar (${libres.length})</h2>${libres.map(p=>tarjeta(p,"libre")).join("")||`<div class="empty">No hay pedidos esperando repartidor.</div>`}
+  ${otros.length?`<h2>Los llevan otros (${otros.length})</h2>${otros.map(p=>tarjeta(p,"otro")).join("")}`:""}
+  <p class="note">Para usar la ruta sin internet: en Google Maps descarga el mapa de Xalisco y Tepic (tu foto → Mapas sin conexión). Antes de salir abre esta página con señal para que se guarden tus pedidos.</p>`;
+}
+$("#app").addEventListener("click",e=>{
+  const w=e.target.closest("[data-yo]"); if(w){ yo=w.dataset.yo; set("rp_yo",yo); msg=""; pintar(); return }
+  const b=e.target.closest("[data-a]"); if(!b) return; const id=b.closest("[data-id]").dataset.id, a=b.dataset.a;
+  const p=pedidos().find(x=>x.id===id);
+  if(a==="entregado"&&!confirm("¿Ya entregaste el pedido de "+((p&&p.cliente)||"este cliente")+"?")) return;
+  accion(id,a); msg=a==="toma"?"Lo tomaste. Toca “Iniciar ruta”.":a==="entregado"?"Entregado ✓":"Soltaste el pedido.";
+  pintar();
+});
+addEventListener("online",()=>{ enviar().then(cargar) }); addEventListener("offline",pintar);
+pintar(); cargar(); enviar();
+setInterval(()=>{ enviar(); cargar() },10000);
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw-reparto.js").catch(()=>{});
+</script>
+</body>
+</html>
