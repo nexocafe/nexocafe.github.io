@@ -480,7 +480,7 @@ const MENU = [
   {n:"Crepa de Nutella",p:69,d:"Fresa, nuez y chantilly"},
   {n:"Crepa Oreo",p:79,d:"Chocolate, lechera, Philadelphia, Oreo"},
  ]},
- {id:"frias",name:"Frappés y bebidas frías",img:"fnutella",sub:"Frappés, ice lattes, cold brew y refrescos",items:[
+ {id:"frias",name:"Frappés y bebidas frías",img:"fnutella",sub:"Frappés, ice lattes y refrescos",items:[
   {n:"Frappé Nutella",p:75,im:"fnutella"},
   {n:"Ice latte brown sugar chocolate",p:89,d:"Evaporada, azúcar morena, leche y cacao",im:"brown"},
   {n:"Frappé clásico",p:59,im:"frap2"},{n:"Frappé Oreo",p:69},{n:"Frappé moka",p:69},{n:"Frappé mazapán",p:69},
@@ -488,7 +488,7 @@ const MENU = [
   {n:"Frappé de taro",p:75},
   {n:"Ice latte español",p:69},{n:"Ice latte caramelo",p:69,out:1},{n:"Ice latte moka",p:69},{n:"Ice latte rompope",p:69},
   {n:"Ice latte fresa",p:79},{n:"Ice latte Oreo",p:79},{n:"Ice latte peanut & honey",p:85},
-  {n:"Cold brew",p:89,im:"coldbrew",d:"Elige tu sabor: 3 leches, español, cajeta, moka, rompope u Oreo",o:["cb"]},
+  {n:"Cold brew",p:89,im:"coldbrew",d:"Elige tu sabor: 3 leches, español, cajeta, moka, rompope u Oreo",o:["cb"],out:1},
   {n:"Coca-Cola",p:25},{n:"Sprite",p:25},{n:"Fanta",p:25},
  ]},
  {id:"calientes",name:"Café caliente",img:"",sub:"Capuchinos, americano y chocolate",items:[
@@ -564,7 +564,7 @@ function render(){
 }
 const OFFER_END = new Date("2027-01-01T00:00:00-07:00"); // cold brew: hasta agotar existencias (se quita a mano)
 const OFFERS = [
-  {n:"Cold brew",p:45,nota:"Elige tu sabor · hasta agotar existencias",cup:["#2B1A10","#C8A17A"],top:false,img:"cbpato"},
+  // (04/12/26) promo cold brew $45 terminada: se acabó el cold brew
 ];
 if(now<OFFER_END) OFFERS.forEach(o=>MENU.forEach((c,ci)=>c.items.forEach((it,ii)=>{ if(it.n===o.n){ o.was=it.p; it.was=it.p; it.p=o.p; it.pr=1; it.badge=1; o.ref=`it-${ci}-${ii}` } })));
 function cupSVG([a,b],top){
@@ -735,7 +735,7 @@ function drawCart(){
   const food=has(/alita|boneless|antojo|mix|familiar|party|tender|nacho|papa/), drink=has(/frapp|latte|smoothie|malteada|soda|coca|sprite|fanta|capuchino|americano|expresso|chocolate caliente|chai|cold brew|dúo|trío|banda|fiesta|miércoles|jueves/);
   const papas=has(/papa|antojo|mix|familiar|party|dúo alitas|dúo mixto|trío|banda|fiesta/), crepa=has(/crepa|dulce/);
   let sg=[];
-  if(food&&!drink){ sg.push("Cold brew","Frappé clásico") }
+  if(food&&!drink){ sg.push("Frappé clásico") }
   if(has(/alita|boneless/)&&!papas) sg.unshift("Papas francesas");
   if(crepa&&!drink) sg.push("Frappé clásico");
   if(drink&&!food&&!crepa) sg.push("Crepa sencilla","Papas francesas");
