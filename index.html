@@ -389,7 +389,7 @@ select.sel:focus{outline:none;border-color:var(--or)}
 const WA = "5213111854136";
 // Puente a cocina (Apps Script en la hoja de Nexo): los pedidos "Comer aquí" se mandan directo a Entrada_Pedidos, sin WhatsApp. Vacío = se usan por WhatsApp.
 const COCINA_URL = "https://script.google.com/macros/s/AKfycbx8wQLpSVZW6DNrfUyhUR1uH4L1wnwbx_I3zPez6mCHwqKniFPIAcD-Bvq4Mu0Zgh1b/exec";
-const PROMO_END = new Date("2027-01-01T00:00:00-07:00");
+const PROMO_END = new Date("2026-12-05T20:00:00-07:00");
 const ENVIO = 15;
 // Envío por zona: Xalisco $15 (gratis en el primer pedido); fuera de Xalisco, tarifa fija por zona y sin envío gratis.
 const ZONAS = {xal:{n:"Xalisco",fee:15,local:true},band:{n:"Las Banderas y alrededores",fee:50},pant:{n:"El Pantanal",fee:50},test:{n:"Testerazo",fee:60},cast:{n:"Castilla",fee:65},uan:{n:"Cerca de la UAN (Tepic)",fee:65},aqui:{n:"Aquiles Serdán",fee:80},otra:{n:"Fuera de cobertura",fee:-1}};
@@ -756,7 +756,7 @@ $("#lines").addEventListener("click",e=>{const m=e.target.dataset.m,p=e.target.d
 $("#openCart").onclick=()=>{drawCart();$("#formErr").hidden=true;$("#cartVeil").hidden=false};
 ["entD","entR","entA"].forEach(id=>$("#"+id).addEventListener("change",drawCart));
 let zonaManual=false;
-function notaZona(){ const z=ZONAS[$("#zona").value]; $("#zonaNote").textContent = !z?"Elige tu zona: el costo de envío depende de ella.":z.fee<0?"Tu dirección está fuera de nuestra zona de entrega. Te lo podemos mandar por Mandaditos (el envío se cotiza aparte) o puedes pedirnos desde la app de DiDi Food.":z.local?"Envío $15 en Xalisco (gratis en tu primer pedido).":`Envío a ${z.n}: $${z.fee}. Fuera de Xalisco no aplica el envío gratis.`; }
+function notaZona(){ const z=ZONAS[$("#zona").value]; $("#zonaNote").textContent = !z?"Elige tu zona: el costo de envío depende de ella.":z.fee<0?"Tu dirección está fuera de nuestra zona de entrega. Te lo podemos mandar por Mandaditos (el envío se cotiza aparte) o puedes pedirnos desde la app de DiDi Food.":z.local?(promoOn?"Envío $15 en Xalisco (gratis en tu primer pedido).":"Envío $15 en Xalisco."):(promoOn?`Envío a ${z.n}: $${z.fee}. Fuera de Xalisco no aplica el envío gratis.`:`Envío a ${z.n}: $${z.fee}.`); }
 $("#zona").addEventListener("change",()=>{ zonaManual=true; notaZona(); drawCart() });
 $("#dir").addEventListener("input",()=>{ if(zonaManual) return; const t=$("#dir").value; const hit=ZONA_KW.find(([re])=>re.test(t)); if(hit&&$("#zona").value!==hit[1]){ $("#zona").value=hit[1]; notaZona(); drawCart() } });
 $("#pagoT").addEventListener("change",()=>{$("#cambio").hidden=true;$("#transNote").hidden=false});
