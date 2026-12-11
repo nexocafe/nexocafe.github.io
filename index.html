@@ -379,8 +379,8 @@ select.sel:focus{outline:none;border-color:var(--or)}
       <input type="text" id="cambio" placeholder="¿Con cuánto pagas? (para llevarte cambio)" inputmode="numeric">
       <p class="note" id="transNote" style="margin:0" hidden>Te confirmamos tu pedido por WhatsApp, transfieres y nos mandas tu captura en el mismo chat. Tu pedido se prepara en cuanto recibimos tu comprobante.</p>
     </fieldset>
-    <fieldset id="apuestaFs"><legend>⚽ Apuéstale al Pato · Final dom 13</legend>
-      <p class="note" style="margin:0 0 8px">¿A quién le vas? Si gana tu equipo (incluye penales), tus papas francesas van gratis en tu siguiente compra (vie 18 a dom 20). Si atinas el marcador exacto: papas + refresco gratis en un pedido de $250 o más. No aplica en DiDi.</p>
+    <fieldset id="apuestaFs" hidden><legend>⚽ Apuéstale al Pato · Final dom 13</legend>
+      <p class="note" style="margin:0 0 8px">¿A quién le vas? Si gana tu equipo (incluye penales), tus papas francesas van gratis en tu siguiente pedido de $150 o más (vie 18 a dom 20). Una apuesta por persona; se cierra el domingo a las 7 pm. Si atinas el marcador exacto: papas + refresco gratis en un pedido de $250 o más. No aplica en DiDi.</p>
       <div class="opts"><label><input type="radio" name="apuesta" value="Chivas"><span>Chivas</span></label><label><input type="radio" name="apuesta" value="Cruz Azul"><span>Cruz Azul</span></label><label><input type="radio" name="apuesta" value="" checked><span>No participo</span></label></div>
       <input type="text" id="marcador" placeholder="Tu marcador (opcional), ej. Chivas 2 - 1 Cruz Azul">
     </fieldset>
@@ -1295,4 +1295,5 @@ button,a,.tile,.tk,.opts label,.dchip,.bvop,nav.cats a,input,textarea,select{tra
   .slide{transition:opacity .7s cubic-bezier(.32,.72,0,1),transform .7s cubic-bezier(.32,.72,0,1)}
 }
 </style>
+<script>(function(){try{if(Date.now()<Date.UTC(2026,11,14,2,0,0)){var f=document.getElementById("apuestaFs");if(f)f.hidden=false;}else{var r=document.querySelectorAll("input[name=apuesta]");r.forEach(function(x){x.checked=x.value==="";});}}catch(e){}})();</script>
 </body></html>
