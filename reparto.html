@@ -68,8 +68,10 @@ async function cargar(){
     const j=await r.json(); if(!j||!j.ok) throw new Error("respuesta");
     datos=j; set("rp_datos",j); ultimaOk=Date.now(); set("rp_ok",ultimaOk);
     // quita los cambios locales que la Caja ya confirmó (o que tienen más de 3 minutos)
+    // 13/12: lo que marcaste "Entregado" ya no regresa aunque la lista de la Caja tarde en actualizarse (se guarda 14 h en el celular)
     for(const id of Object.keys(cambios)){ const p=(j.pedidos||[]).find(x=>x.id===id), c=cambios[id];
-      if(!p&&c.estado==="entregado"||p&&p.por===c.por&&p.estado===c.estado||Date.now()-c.at>180000) delete cambios[id] }
+      if(c.estado==="entregado"){ if(!p||Date.now()-c.at>14*3600000) delete cambios[id]; continue }
+      if(p&&p.por===c.por&&p.estado===c.estado||Date.now()-c.at>600000) delete cambios[id] }
     set("rp_cambios",cambios);
   }catch(e){}
   pintar();
