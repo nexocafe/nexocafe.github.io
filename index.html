@@ -472,28 +472,28 @@ const MENU = [
  {id:"promos",name:"Promos del día",img:"p_vie",sub:"Solo el día que toca",items:[
   {n:"Viernes: 2 frappés clásicos",p:95,day:5,im:"p_mie",pr:1},
   {n:"Sábado: crepa clásica + frappé clásico",p:99,day:6,d:"Crepa clásica (chocolate, nuez y chantilly) + frappé clásico",im:"p_jue",pr:1},
-  {n:"Domingo: 12 alitas + papas francesas",p:145,day:0,o:["mitad"],im:"p_vie",pr:1},
+  {n:"Domingo: 12 alitas + papas francesas",p:145,day:0,o:["mitad"],im:"p_vie",pr:1,out:1},
  ]},
  {id:"sinbebida",name:"Combos sin bebida",img:"alitas",sub:"Todo armado, sin bebida · salsa extra $15",items:[
   {n:"Combo Antojo",p:139,d:"Boneless 250 g + papas francesas",o:["bon1"],pr:1},
   {n:"Combo Papas Party",p:165,d:"Papas gajo + papas francesas + aros de cebolla",pr:1,im:"papas"},
-  {n:"Combo Mix",p:225,d:"6 alitas + boneless 250 g + papas gajo",o:["alas1","bon1"],pr:1,im:"buffalo"},
+  {n:"Combo Mix",p:225,d:"6 alitas + boneless 250 g + papas gajo",o:["alas1","bon1"],pr:1,im:"buffalo",out:1},
   {n:"Cajita Nexo",p:169,d:"Un poquito de todo: 3 alitas, boneless 100 g, tenders, 2 dedos de queso, 3 aros de cebolla y papas francesas, gajo y onduladas",o:["caj","ref23"],pr:1},
-  {n:"Combo Fiesta (sin bebida)",p:675,d:"Para compartir: 1 kg alitas (2 salsas), boneless 500 g (2 salsas), tenders 200 g, papas francesas, gajo y onduladas, 12 aros de cebolla y 6 dedos de queso",o:["alas2","bon2","tsal"],pr:1},
-  {n:"Combo Familiar",p:325,d:"Boneless 500 g (2 salsas) + 6 alitas + papas gajo + papas francesas",o:["alas1","bon2"],pr:1},
+  {n:"Combo Fiesta (sin bebida)",p:675,d:"Para compartir: 1 kg alitas (2 salsas), boneless 500 g (2 salsas), tenders 200 g, papas francesas, gajo y onduladas, 12 aros de cebolla y 6 dedos de queso",o:["alas2","bon2","tsal"],pr:1,out:1},
+  {n:"Combo Familiar",p:325,d:"Boneless 500 g (2 salsas) + 6 alitas + papas gajo + papas francesas",o:["alas1","bon2"],pr:1,out:1},
  ]},
  {id:"combos",name:"Combos con bebida",img:"p_vie",sub:"Con refresco: Coca-Cola, Sprite o Fanta · salsa extra $15",items:[
   {n:"Combo Boneless & Refresco",p:123,d:"Boneless 250 g + 1 refresco",o:["bon1","ref1"],pr:1},
-  {n:"Combo Dúo Alitas",p:209,d:"12 alitas (2 salsas), papas francesas 250 g, 2 refrescos",o:["alas2","ref2"],pr:1},
-  {n:"Combo Dúo Mixto",p:279,d:"6 alitas, boneless 250 g, papas gajo 320 g, 2 refrescos",o:["alas1","bon1","ref2"],pr:1},
-  {n:"Combo Trío",p:335,d:"12 alitas (2 salsas), boneless 250 g, papas francesas 250 g, 3 refrescos",o:["alas2","bon1","ref3"],pr:1},
-  {n:"Combo Banda",p:429,d:"12 alitas (2 salsas), boneless 500 g (2 salsas), papas gajo 320 g, 4 refrescos",o:["alas2","bon2","ref4"],pr:1},
-  {n:"Combo Fiesta",p:825,d:"1 kg alitas (2 salsas), boneless 500 g (2 salsas), tenders 200 g, papas francesas, gajo y onduladas, 12 aros de cebolla, 6 dedos de queso y 6 refrescos",o:["alas2","bon2","tsal","ref6"],pr:1},
+  {n:"Combo Dúo Alitas",p:209,d:"12 alitas (2 salsas), papas francesas 250 g, 2 refrescos",o:["alas2","ref2"],pr:1,out:1},
+  {n:"Combo Dúo Mixto",p:279,d:"6 alitas, boneless 250 g, papas gajo 320 g, 2 refrescos",o:["alas1","bon1","ref2"],pr:1,out:1},
+  {n:"Combo Trío",p:335,d:"12 alitas (2 salsas), boneless 250 g, papas francesas 250 g, 3 refrescos",o:["alas2","bon1","ref3"],pr:1,out:1},
+  {n:"Combo Banda",p:429,d:"12 alitas (2 salsas), boneless 500 g (2 salsas), papas gajo 320 g, 4 refrescos",o:["alas2","bon2","ref4"],pr:1,out:1},
+  {n:"Combo Fiesta",p:825,d:"1 kg alitas (2 salsas), boneless 500 g (2 salsas), tenders 200 g, papas francesas, gajo y onduladas, 12 aros de cebolla, 6 dedos de queso y 6 refrescos",o:["alas2","bon2","tsal","ref6"],pr:1,out:1},
  ]},
  {id:"alitas",name:"Alitas y boneless",img:"alitas",sub:"Buffalo, BBQ, cajún, parmesano y más",items:[
-  {n:"Alitas 6 piezas",p:69,o:["salsa"],im:"buffalo"},
-  {n:"Alitas 12 piezas",p:119,o:["mitad"],im:"alitas"},
-  {n:"Alitas 1 kg",p:179,o:["mitad"],im:"alitas"},
+  {n:"Alitas 6 piezas",p:69,o:["salsa"],im:"buffalo",max:1},
+  {n:"Alitas 12 piezas",p:119,o:["mitad"],im:"alitas",out:1},
+  {n:"Alitas 1 kg",p:179,o:["mitad"],im:"alitas",out:1},
   {n:"Boneless 250 g",p:99,o:["salsa"]},
   {n:"Boneless 500 g",p:159,o:["mitad"]},
  ]},
@@ -745,7 +745,7 @@ function pick(it){
     const boxes=[...document.querySelectorAll(`input[name=g${ki}]`)];
     const sync=()=>{const n=boxes.filter(b=>b.checked).length; boxes.forEach(b=>{b.disabled=!b.checked&&n>=max; b.closest("label").classList.toggle("dis",b.disabled)})};
     boxes.forEach(b=>b.addEventListener("change",()=>{$("#optErr").hidden=true;sync()})); sync();});
-  let q=1; $("#qm").onclick=()=>{q=Math.max(1,q-1);$("#qv").textContent=q}; $("#qp").onclick=()=>{q++;$("#qv").textContent=q};
+  let q=1; $("#qm").onclick=()=>{q=Math.max(1,q-1);$("#qv").textContent=q}; $("#qp").onclick=()=>{q=it.max?Math.min(it.max,q+1):q+1;$("#qv").textContent=q};
   $("#optAdd").onclick=()=>{
     const sel={}; let extra=0;
     for(const [ki,k] of it.o.entries()){const g=O[k];const vals=g.type==="sel"?[...document.querySelectorAll(`select[data-g="${ki}"]`)].map(x=>x.value):[...document.querySelectorAll(`input[name=g${ki}]:checked`)].map(x=>x.value);
@@ -760,6 +760,7 @@ function pick(it){
   function err(m){const e=$("#optErr");e.textContent=m;e.hidden=false}
 }
 function add(it,sel,q=1){
+  if(it.max){ const ya=cart.filter(l=>l.n===it.n).reduce((a,l)=>a+l.q,0); q=Math.min(q,it.max-ya); if(q<=0){ alert("Solo queda "+it.max+" orden de "+it.n+"."); return } }
   const key=it.n+JSON.stringify(sel); const ex=cart.find(l=>l.key===key);
   if(ex) ex.q+=q; else cart.push({key,n:it.n,p:it.p,sel,q,pr:!!it.pr});
   updateBar();
@@ -803,7 +804,7 @@ function drawCart(){
     <div class="row big"><span>Total</span><span>${money(t.total)}</span></div>`;
 }
 $("#lines").addEventListener("click",e=>{const m=e.target.dataset.m,p=e.target.dataset.p;
-  if(m!==undefined){cart[m].q--; if(!cart[m].q) cart.splice(m,1)} else if(p!==undefined){cart[p].q++} else return;
+  if(m!==undefined){cart[m].q--; if(!cart[m].q) cart.splice(m,1)} else if(p!==undefined){ const it=MENU.flatMap(c=>c.items).find(x=>x.n===cart[p].n); if(it&&it.max&&cart.filter(l=>l.n===it.n).reduce((a,l)=>a+l.q,0)>=it.max) return; cart[p].q++} else return;
   updateBar(); if(!cart.length){$("#cartVeil").hidden=true;return} drawCart();});
 $("#openCart").onclick=()=>{drawCart();$("#formErr").hidden=true;$("#cartVeil").hidden=false};
 ["entD","entR","entA"].forEach(id=>$("#"+id).addEventListener("change",drawCart));
