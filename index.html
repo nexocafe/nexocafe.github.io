@@ -583,7 +583,10 @@ if(ORIGEN==="QR del local"){ $("#entAWrap").hidden=false; $("#entA").checked=tru
 // Horario fijo (desde 06/11/26): solo viernes, sábado y domingo de 6 a 11 pm.
 const PRUEBA=/[?&]prueba/.test(location.search);
 // Días especiales cerrados (fecha de Xalisco AAAA-MM-DD → imagen del aviso). Quitar la fecha cuando ya pasó.
-const CIERRES_ESPECIALES={"2026-12-18":"media/cerrado/hoy_no_abrimos_18dic.jpg"};
+const CIERRES_ESPECIALES={
+  "2026-12-18":{img:"media/cerrado/hoy_no_abrimos_18dic.jpg",msg:"Te esperamos mañana de 6 pm a 12 am"},
+  "2026-12-19":{img:"media/cerrado/no_abrimos_19_20dic.jpg",msg:"Este fin de semana no abrimos · pronto volvemos"},
+  "2026-12-20":{img:"media/cerrado/no_abrimos_19_20dic.jpg",msg:"Este fin de semana no abrimos · pronto volvemos"}};
 const FECHA_MX=mx.getFullYear()+"-"+String(mx.getMonth()+1).padStart(2,"0")+"-"+String(mx.getDate()).padStart(2,"0");
 const CIERRE_HOY=!PRUEBA && CIERRES_ESPECIALES[FECHA_MX];
 const CERRADO = !PRUEBA && (![5,6,0].includes(today) || !!CIERRE_HOY);
@@ -595,10 +598,10 @@ const CERRADO = !PRUEBA && (![5,6,0].includes(today) || !!CIERRE_HOY);
   else sp.textContent="Cerrado ahora · abrimos vie a dom de 6 pm a 12 am";
   if(CERRADO){
     el.hidden=true; $("#closedBox").hidden=false; document.body.classList.add("cerrado");
-    if(CIERRE_HOY){ document.body.classList.add("cierre-especial"); $("#closedBox").innerHTML='<img src="'+CIERRE_HOY+'" alt="Hoy no abrimos. Te esperamos mañana de 6 pm a 12 am" style="width:100%!important;max-width:420px!important;height:auto!important;animation:none!important;aspect-ratio:4/5;object-fit:contain;margin:0 auto;border-radius:12px;display:block;position:static;transform:none"><span class="note">Dudas: <a href="https://wa.me/523111854136">WhatsApp 311 185 41 36</a></span>'; }
+    if(CIERRE_HOY){ document.body.classList.add("cierre-especial"); $("#closedBox").innerHTML='<img src="'+CIERRE_HOY.img+'" alt="Hoy no abrimos. '+CIERRE_HOY.msg+'" style="width:100%!important;max-width:420px!important;height:auto!important;animation:none!important;aspect-ratio:4/5;object-fit:contain;margin:0 auto;border-radius:12px;display:block;position:static;transform:none"><span class="note">Dudas: <a href="https://wa.me/523111854136">WhatsApp 311 185 41 36</a></span>'; }
     const block=e=>{ if(e.target.closest(".btn-add,.tk,.slide,#openCart,#optAdd")){ e.preventDefault(); e.stopImmediatePropagation(); $("#closedBox").scrollIntoView({behavior:"smooth",block:"center"}) } };
     document.addEventListener("click",block,true);
-    const fix=()=>{ $("#openCart").disabled=true; $("#barSum").innerHTML=CIERRE_HOY?'Hoy no abrimos<small>Te esperamos mañana de 6 pm a 12 am</small>':'Hoy estamos cerrados<small>Pedidos de viernes a domingo, 6 pm a 12 am</small>' };
+    const fix=()=>{ $("#openCart").disabled=true; $("#barSum").innerHTML=CIERRE_HOY?'Hoy no abrimos<small>'+CIERRE_HOY.msg+'</small>':'Hoy estamos cerrados<small>Pedidos de viernes a domingo, 6 pm a 12 am</small>' };
     window.addEventListener("load",fix); setTimeout(fix,0);
   }
 })();
