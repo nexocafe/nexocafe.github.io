@@ -911,7 +911,7 @@ const s=document.getElementById('barSum'); if(s){const w=document.createElement(
 .bvin section{display:flex;flex-direction:column}
 .bvlogo{font-family:var(--display);font-size:34px;letter-spacing:6px;text-align:center;line-height:1}
 .bvlogo span{color:var(--or)}.bvlogo small{display:block;font-family:var(--label);font-size:11px;letter-spacing:4px;color:var(--muted);margin-top:2px}
-.bvhi{display:flex;gap:12px;align-items:center;margin-top:16px}
+#bv1 .closedbox{margin:0 0 18px}.bvhi{display:flex;gap:12px;align-items:center;margin-top:16px}
 .bvhi img{width:92px;flex:none}
 .bvhi h1{font-family:var(--body);font-size:25px;line-height:1.1;font-weight:800;margin:0}.bvhi h1 span{color:var(--or)}
 .bvhi p{font-size:14.5px;color:#E7D6C3;margin:6px 0 0;line-height:1.35}
@@ -1032,8 +1032,16 @@ $("#lealOut").onclick = () => { cliOut(); $("#lealVeil").hidden = true; bvShow("
 $("#lealVeil").addEventListener("click", e => { if (e.target.id === "lealVeil" || e.target.dataset.close === "lealVeil") $("#lealVeil").hidden = true });
 
 // ---------- pantallas de bienvenida ----------
-function bvShow(id) { ["bv1", "bv2", "bv3"].forEach(x => $("#" + x).hidden = x !== id); $("#bv").hidden = false; document.body.style.overflow = "hidden"; $("#bv").scrollTop = 0 }
-function bvHide() { $("#bv").hidden = true; document.body.style.overflow = ""; cliBar() }
+/* Cierre festivo (25 dic 2026–7 ene 2027): el mismo anuncio del Pato durmiendo se mueve a la bienvenida/registro para verse antes de pedir datos; al entrar regresa a su lugar en el menú, sin duplicarlo. */
+let avisoCierreEnBienvenida = false;
+function moverAvisoCierre(aBienvenida) {
+  const aviso = $("#closedBox");
+  if (!aviso || !CIERRE_HOY || FECHA_MX < "2026-12-25" || FECHA_MX > "2027-01-07") return;
+  if (aBienvenida && !avisoCierreEnBienvenida) { $("#bv1").prepend(aviso); avisoCierreEnBienvenida = true; }
+  if (!aBienvenida && avisoCierreEnBienvenida) { $("#promo").before(aviso); avisoCierreEnBienvenida = false; }
+}
+function bvShow(id) { if (id === "bv1") moverAvisoCierre(true); ["bv1", "bv2", "bv3"].forEach(x => $("#" + x).hidden = x !== id); $("#bv").hidden = false; document.body.style.overflow = "hidden"; $("#bv").scrollTop = 0 }
+function bvHide() { moverAvisoCierre(false); $("#bv").hidden = true; document.body.style.overflow = ""; cliBar() }
 function bv2(d) {
   $("#bv2n").textContent = d.nombre || ""; $("#bv2n2").textContent = d.nombre || "";
   $("#bv2c").textContent = Math.min(d.sellos || 0, META) + " / 10"; $("#bv2g").innerHTML = gridHTML(d.sellos, d.pendientes); $("#bv2t").innerHTML = textoTarjeta(d);
